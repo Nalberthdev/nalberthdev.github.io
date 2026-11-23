@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib';
+import { SITE } from '../config';
+const recent = (await getPosts()).slice(0, 3);
+---
+<Base>
+  <p class="crumb"><span class="dot"></span>sobre</p>
+  <h1 class="title">Olá, eu sou {SITE.name.split(' ')[0]}.</h1>
+  <p class="lede">
+    {SITE.description} Aqui eu compartilho conteúdo técnico, projetos e
+    coisas que aprendi pelo caminho.
+  </p>
+
+  <p class="section-label">posts recentes</p>
+  <PostList posts={recent} />
+</Base>

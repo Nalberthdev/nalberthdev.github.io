@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate } from '../lib';
+
+const itens = (await getCollection('premios')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const secoes = [
+  { label: 'prêmios', itens: itens.filter((i) => i.data.tipo === 'premio') },
+  { label: 'certificados', itens: itens.filter((i) => i.data.tipo === 'certificado') },
+];
+const descricoes = Object.fromEntries(
+  await Promise.all(itens.map(async (i) => [i.id, (await render(i)).Content])),
+);
+---
+<Base title="Prêmios e certificados">
+  <p class="crumb"><span class="dot"></span>prêmios/certificados</p>
+  <h1 class="title">Prêmios e certificados</h1>
+  <p class="lede">Reconhecimentos que recebi e cursos que concluí.</p>
+
+  {itens.length === 0 && <p class="empty-note">Nada por aqui ainda.</p>}
+
+  {secoes.filter((s) => s.itens.length).map((s) => (
+    <section>
+      <p class="section-label">{s.label}</p>
+      <div class="award-grid">
+        {s.itens.map((i) => {
+          const Desc = descricoes[i.id];
+          return (
+            <article class="award-card">
+              {i.data.imagem ? (
+                <a class="award-img" href={i.data.imagem} target="_blank" rel="noopener" title="Ver em tamanho real">
+                  <img src={i.data.imagem} alt={i.data.title} loading="lazy" />
+                </a>
+              ) : (
+                <div class="award-img empty" aria-hidden="true">{i.data.tipo === 'premio' ? '🏆' : '📜'}</div>
+              )}
+              <div class="award-body">
+                <h2 class="award-title">{i.data.title}</h2>
+                <p class="award-meta">
+                  {[i.data.instituicao, formatDate(i.data.date)].filter(Boolean).join(' · ')}
+                </p>
+                {i.data.galeria.length > 0 && (
+                  <div class="award-thumbs">
+                    {i.data.galeria.map((f) => (
+                      <a href={f} target="_blank" rel="noopener" title="Ver em tamanho real">
+                        <img src={f} alt={`${i.data.title} (mais uma foto)`} loading="lazy" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {i.body?.trim() && <div class="post-excerpt"><Desc /></div>}
+                {(i.data.arquivo || i.data.link) && (
+                  <div class="award-links">
+                    {i.data.arquivo && <a href={i.data.arquivo} target="_blank" rel="noopener">ver PDF →</a>}
+                    {i.data.link && <a href={i.data.link} target="_blank" rel="noopener">{i.data.tipo === 'premio' ? 'ver matéria →' : 'verificar →'}</a>}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</Base>

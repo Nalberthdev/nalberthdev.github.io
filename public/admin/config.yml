@@ -1,0 +1,68 @@
+# Painel de administração do blog (Decap CMS)
+# No seu computador (npm run dev) ele grava os arquivos direto na pasta do projeto.
+# Para usar no site publicado, o login é feito com a conta do GitHub dona do repositório.
+local_backend: true
+
+backend:
+  name: github
+  repo: Nalberthdev/blog
+  branch: main
+
+locale: pt
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} · {{date}}'
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Rascunhos, field: draft, pattern: true }
+      - { label: Publicados, field: draft, pattern: false }
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: description, label: Resumo, widget: string, hint: Uma linha que aparece na lista de posts }
+      - { name: date, label: Data, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: tags, label: Tags, widget: list, required: false, default: [] }
+      - { name: draft, label: Rascunho, widget: boolean, default: true, required: false, hint: Desmarque para publicar }
+      - { name: body, label: Conteúdo, widget: markdown }
+
+  - name: premios
+    label: Prêmios/Certificados
+    label_singular: Prêmio ou certificado
+    folder: src/content/premios
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} · {{date}}'
+    sortable_fields: [date, title]
+    media_folder: /public/images/premios
+    public_folder: /images/premios
+    view_filters:
+      - { label: Prêmios, field: tipo, pattern: premio }
+      - { label: Certificados, field: tipo, pattern: certificado }
+    fields:
+      - { name: title, label: Título, widget: string, hint: 'Ex.: 1º lugar na Hackathon X ou Curso de React' }
+      - name: tipo
+        label: Tipo
+        widget: select
+        default: certificado
+        options:
+          - { label: Prêmio, value: premio }
+          - { label: Certificado, value: certificado }
+      - { name: instituicao, label: Instituição, widget: string, required: false, hint: Quem concedeu ou emitiu }
+      - { name: date, label: Data, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false }
+      - { name: imagem, label: Foto, widget: image, required: false, hint: Foto do prêmio ou imagem do certificado }
+      - { name: galeria, label: Mais fotos, widget: list, required: false, field: { name: foto, label: Foto, widget: image } }
+      - { name: arquivo, label: PDF do certificado, widget: file, required: false }
+      - { name: link, label: Link, widget: string, required: false, hint: 'Matéria sobre o prêmio ou link de verificação do certificado (opcional)' }
+      - { name: body, label: Descrição, widget: markdown, required: false }

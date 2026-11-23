@@ -1,0 +1,23 @@
+{
+  "name": "blog",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/converter-heic.mjs && concurrently -k -n site,painel -c green,cyan \"astro dev\" \"decap-server\"",
+    "build": "astro build",
+    "preview": "astro preview",
+    "novo": "node scripts/novo-post.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "fotos": "node scripts/converter-heic.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "concurrently": "^10.0.7",
+    "decap-server": "^3.11.6",
+    "typescript": "^5.9.3"
+  }
+}

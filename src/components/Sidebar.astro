@@ -1,0 +1,66 @@
+---
+import { SITE, NAV } from '../config';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const { github, linkedin, email } = SITE.socials;
+---
+<aside class="sidebar">
+  <div class="sb-id">
+    <div class="avatar">
+      {SITE.avatar ? <img src={SITE.avatar} alt={SITE.name} /> : SITE.initials}
+    </div>
+    <div>
+      <p class="sb-name">{SITE.name}</p>
+      <p class="sb-role">{SITE.role}</p>
+    </div>
+  </div>
+
+  <nav class="sb-nav" aria-label="Principal">
+    <div class="nav-section">índice</div>
+    {NAV.map(({ href, label }) => (
+      <a class:list={['nav-item', { active: isActive(href) }]} href={href} aria-current={isActive(href) ? 'page' : undefined}>
+        <span class="nav-bullet"></span><span>{label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="sb-spacer"></div>
+
+  <div class="sb-foot">
+    <div class="sb-socials">
+      {linkedin && (
+        <a href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      )}
+      {email && (
+        <a href={`mailto:${email}`} aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+      )}
+      {github && (
+        <a href={github} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </a>
+      )}
+    </div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">☾ dark</button>
+    <div class="copy">© {new Date().getFullYear()} {SITE.name}.</div>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('theme-toggle');
+    const label = () => {
+      btn.textContent = document.documentElement.dataset.theme === 'light' ? '☀ light' : '☾ dark';
+    };
+    label();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      label();
+    });
+  })();
+</script>

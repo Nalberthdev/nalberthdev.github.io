@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+const { github, linkedin, email } = SITE.socials;
+---
+<Base title="Contato">
+  <p class="crumb"><span class="dot"></span>contato</p>
+  <h1 class="title">Contato</h1>
+  <p class="lede">Quer conversar sobre algum post, projeto ou oportunidade? Me chama.</p>
+  <div class="prose">
+    <ul>
+      {email && <li>Email: <a href={`mailto:${email}`}>{email}</a></li>}
+      {github && <li>GitHub: <a href={github} target="_blank" rel="noopener">{github.replace('https://', '')}</a></li>}
+      {linkedin && <li>LinkedIn: <a href={linkedin} target="_blank" rel="noopener">{linkedin.replace('https://www.', '')}</a></li>}
+    </ul>
+  </div>
+</Base>

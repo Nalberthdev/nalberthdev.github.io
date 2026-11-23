@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+fotos-originais/
+
+# vídeos grandes não vão para o GitHub (limite de 100 MB)
+*.mov
+*.MOV
+# arquivo vazio criado sem querer
+/.md
