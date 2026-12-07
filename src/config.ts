@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Nalberth',
   initials: 'N',             // usado se não houver avatar
-  avatar:'/public/images/1793059735953.png',                // ex.: '/avatar.jpg' (coloque o arquivo em /public)
+  avatar: '/images/avatar.png',                // ex.: '/avatar.jpg' (coloque o arquivo em /public)
   role: 'AI Engineer – DevOps / SRE · Franca, SP',
   description: 'Escrevendo sobre desenvolvimento, ferramentas e aprendizados, um conteúdo orgânico.',
   socials: {
