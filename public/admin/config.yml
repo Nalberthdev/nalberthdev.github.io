@@ -5,7 +5,7 @@ local_backend: true
 
 backend:
   name: github
-  repo: Nalberthdev/blog
+  repo: Nalberthdev/Nalberthdev.github.io
   branch: main
 
 locale: pt
