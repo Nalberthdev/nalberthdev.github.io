@@ -22,4 +22,92 @@ const { Content } = await render(post);
   </div>
   <div class="post-tags">{post.data.tags.map((t) => <span class="post-tag">{t}</span>)}</div>
   <article class="prose"><Content /></article>
+   <script type="module" is:inline>
+    const blocos = document.querySelectorAll('pre > code.language-mermaid');
+    if (blocos.length) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      const css = getComputedStyle(document.documentElement);
+      const cor = (nome) => css.getPropertyValue(nome).trim();
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        fontFamily: 'IBM Plex Sans, sans-serif',
+        themeVariables: {
+          fontSize: '16px',
+          primaryColor: cor('--bg'),
+          primaryTextColor: cor('--fg'),
+          primaryBorderColor: cor('--rule-2'),
+          lineColor: cor('--fg-3'),
+          clusterBkg: cor('--bg-2'),
+          clusterBorder: cor('--rule-2'),
+          edgeLabelBackground: cor('--bg-2'),
+          actorBkg: cor('--bg'),
+          actorBorder: cor('--rule-2'),
+          actorTextColor: cor('--fg'),
+          signalColor: cor('--fg-2'),
+          signalTextColor: cor('--fg'),
+        },
+      });
+
+      const textos = [...blocos].map((code) => code.textContent);
+      const divs = [...blocos].map((code, i) => {
+        const div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = textos[i];
+        code.parentElement.replaceWith(div);
+        return div;
+      });
+      await mermaid.run({ nodes: divs });
+
+      // Passo a passo: acende caixas e setas na ordem da linha "%% passos: ..."
+      const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+      const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      divs.forEach((div, i) => {
+        const linha = textos[i].match(/%%\s*passos:\s*(.+)/);
+        const svg = div.querySelector('svg');
+        if (!linha || !svg || semMovimento) return;
+
+        // Cada passo é uma lista de elementos que acendem juntos
+        let passos;
+        const ehSequencia = linha[1].trim() === 'mensagens';
+        const tempo = ehSequencia ? 1300 : 900; // milissegundos por passo
+        if (ehSequencia) {
+          // Diagrama de sequência: cada mensagem é um texto + a linha logo depois dele
+          passos = [...svg.querySelectorAll('.messageText')].map((texto) => {
+            let el = texto.nextElementSibling;
+            while (el && !el.matches('.messageLine0, .messageLine1')) el = el.nextElementSibling;
+            return el ? [texto, el] : [texto];
+          });
+        } else {
+          // Fluxograma: caixas (A, B...), setas (e1, e2...) e grupos (CI, CD)
+          const achar = (id) =>
+            svg.querySelector(`.flowchart-link[data-id="${id}"]`) ||
+            svg.querySelector(`g.node[id*="-flowchart-${id}-"]`) ||
+            svg.querySelector(`g.cluster[id$="-${id}"]`);
+          passos = linha[1].trim().split(/\s+/).map(achar).filter(Boolean).map((el) => [el]);
+        }
+        if (!passos.length) return;
+        div.classList.add('passo-a-passo');
+
+        const tocar = async () => {
+          while (true) {
+            passos.flat().forEach((el) => el.classList.remove('passo-ativo', 'passo-feito'));
+            await esperar(600);
+            for (const grupo of passos) {
+              grupo.forEach((el) => el.classList.add('passo-ativo'));
+              await esperar(tempo);
+              grupo.forEach((el) => el.classList.replace('passo-ativo', 'passo-feito'));
+            }
+            await esperar(3000);
+          }
+        };
+
+        // Só começa quando o diagrama aparece na tela
+        new IntersectionObserver((entradas, obs) => {
+          if (entradas[0].isIntersecting) { obs.disconnect(); tocar(); }
+        }, { threshold: 0.4 }).observe(div);
+      });
+    }
+  </script>
 </Base>

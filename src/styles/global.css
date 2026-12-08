@@ -180,3 +180,34 @@ h1.title {
   .content { padding: 32px 16px 64px; }
   h1.title { font-size: 28px; }
 }
+
+/* Diagramas Mermaid */
+.prose .mermaid {
+  margin: 28px 0;
+  padding: 24px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.prose .mermaid svg { max-width: 100%; height: auto; }
+
+/* Diagrama passo a passo: o que ainda não aconteceu fica apagado */
+.passo-a-passo .node,
+.passo-a-passo .cluster,
+.passo-a-passo .flowchart-link,
+.passo-a-passo .messageText,
+.passo-a-passo :is(.messageLine0, .messageLine1) { opacity: .22; transition: opacity .4s ease; }
+.passo-a-passo .passo-ativo,
+.passo-a-passo .passo-feito { opacity: 1; }
+.passo-a-passo .node.passo-ativo :is(rect, polygon, circle, path),
+.passo-a-passo .cluster.passo-ativo rect {
+  stroke: var(--dot) !important; stroke-width: 2px !important;
+}
+.passo-a-passo :is(.flowchart-link, .messageLine0, .messageLine1).passo-ativo {
+  stroke: var(--dot) !important; stroke-dasharray: 6 4;
+  animation: fluxo .6s linear infinite;
+}
+@keyframes fluxo { to { stroke-dashoffset: -20; } }
