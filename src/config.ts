@@ -4,7 +4,7 @@ export const SITE = {
   initials: 'N',             // usado se não houver avatar
   avatar: '/images/avatar.png',                // ex.: '/avatar.jpg' (coloque o arquivo em /public)
   role: 'AI Engineer – DevOps / SRE · Franca, SP',
-  description: 'Escrevendo sobre desenvolvimento, ferramentas e aprendizados, um conteúdo orgânico.',
+  description: 'Escrevendo sobre tecnologia, ferramentas e aprendizados, um conteúdo orgânico. Aqui eu compartilho conteúdo técnico, projetos e coisas que aprendi pelo caminho.',
   socials: {
     github: 'https://github.com/Nalberthdev',
     linkedin: 'https://www.linkedin.com/in/seu-usuario/',
