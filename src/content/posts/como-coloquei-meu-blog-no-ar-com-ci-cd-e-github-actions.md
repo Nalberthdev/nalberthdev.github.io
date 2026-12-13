@@ -3,7 +3,7 @@ title: "Como coloquei meu blog no ar com CI/CD e GitHub Actions"
 description: "Passo a passo do deploy automático deste blog no GitHub Pages, com os erros que encontrei pelo caminho."
 date: 2026-12-07
 tags: [ci-cd, github-actions, astro, devops]
-draft: true
+draft: false
 ---
 
 Bom dia, boa tarde ou boa noite, para quem estiver lendo este post!
