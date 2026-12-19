@@ -7,8 +7,8 @@ export const SITE = {
   description: 'Escrevendo sobre tecnologia, ferramentas e aprendizados, um conteúdo orgânico. Aqui eu compartilho conteúdo técnico, projetos e coisas que aprendi pelo caminho.',
   socials: {
     github: 'https://github.com/Nalberthdev',
-    linkedin: 'https://www.linkedin.com/in/seu-usuario/',
-    email: 'voce@exemplo.com',
+    linkedin: 'https://www.linkedin.com/in/nalberth-8b71102b6/',
+    email: 'audinalberth.desenvolvedor@gmail.com',
   },
 };
 
